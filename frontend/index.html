@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An educational symptom assessment for learning about possible health conditions."
+    />
+    <title>Health Care Plus</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <section class="stage">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="13" y="5" width="6" height="22" rx="3"></rect>
+            <rect x="5" y="13" width="22" height="6" rx="3"></rect>
+          </svg>
+          <span>Health Care Plus</span>
+        </div>
+
+        <div class="stage-copy">
+          <p class="section-label">Symptom assessment</p>
+          <h1>Where are you experiencing discomfort?</h1>
+          <p>Select a body region to review the related symptoms.</p>
+        </div>
+
+        <div class="body-wrap">
+          <svg
+            id="body"
+            viewBox="0 0 240 480"
+            role="img"
+            aria-label="Interactive human body map"
+          >
+            <g class="body-silhouette" aria-hidden="true">
+              <path
+                d="M120 25C103 25 92 37 92 55C92 72 103 84 120 84C137 84 148 72 148 55C148 37 137 25 120 25Z"
+              ></path>
+              <path
+                d="M108 80C109 89 109 96 105 103L135 103C131 96 131 89 132 80Z"
+              ></path>
+              <path
+                d="M94 98C104 92 111 93 120 98C129 93 136 92 146 98L153 145L147 227C139 237 129 242 120 242C111 242 101 237 93 227L87 145Z"
+              ></path>
+              <path
+                d="M93 104C80 108 70 116 65 130L48 211C46 222 52 229 61 230C70 231 76 225 78 215L95 145Z"
+              ></path>
+              <path
+                d="M147 104C160 108 170 116 175 130L192 211C194 222 188 229 179 230C170 231 164 225 162 215L145 145Z"
+              ></path>
+              <path
+                d="M94 224C103 230 111 233 120 233C129 233 137 230 146 224L151 256C146 272 137 282 120 282C103 282 94 272 89 256Z"
+              ></path>
+              <path
+                d="M91 270C102 278 111 281 120 281L99 340L103 446C104 458 111 464 120 464L120 281Z"
+              ></path>
+              <path
+                d="M120 281C129 281 138 278 149 270L141 340L137 446C136 458 129 464 120 464L120 281Z"
+              ></path>
+            </g>
+            <g id="bodyRegions"></g>
+          </svg>
+          <p class="body-hint">
+            <span class="hint-dot"></span>
+            Choose a highlighted region
+          </p>
+        </div>
+
+        <div class="stage-footer">
+          <p>Educational assessment</p>
+          <p>For urgent symptoms, seek emergency care now.</p>
+        </div>
+      </section>
+
+      <main class="work">
+        <div id="picker">
+          <div class="panel-heading">
+            <p class="section-label">Symptom categories</p>
+            <h2>Choose a body area</h2>
+            <p>Search or browse symptoms related to your selected area.</p>
+          </div>
+
+          <div class="tabs" id="tabs" aria-label="Symptom categories"></div>
+
+          <div class="search-shell">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M16 16L21 21"></path>
+            </svg>
+            <label class="sr-only" for="search">Search all symptoms</label>
+            <input
+              class="search"
+              id="search"
+              type="search"
+              placeholder="Search all symptoms"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="category-heading">
+            <div>
+              <h2 id="title"></h2>
+              <p id="categoryDescription"></p>
+            </div>
+            <span id="categoryCount"></span>
+          </div>
+
+          <div id="list" class="symptom-grid" aria-live="polite"></div>
+
+          <section class="selected-section" aria-labelledby="selectedTitle">
+            <div class="selected-header">
+              <div>
+                <h3 id="selectedTitle">Selected symptoms</h3>
+                <span id="count"></span>
+              </div>
+              <button class="clear-button" id="clear" type="button">
+                Clear all
+              </button>
+            </div>
+            <div id="chosen" class="selected-chips"></div>
+          </section>
+
+          <div class="tray">
+            <button class="go" id="check" type="button" disabled>
+              Check symptoms
+            </button>
+            <p id="status" class="status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <section id="report" hidden aria-live="polite">
+          <button class="back-button" id="back" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 12H5"></path>
+              <path d="M11 18L5 12L11 6"></path>
+            </svg>
+            Edit symptoms
+          </button>
+
+          <div id="urgentNotice" class="urgent" hidden>
+            Seek emergency care now. In India, call 112.
+          </div>
+
+          <div class="report-intro">
+            <svg
+              class="ring"
+              viewBox="0 0 128 128"
+              role="img"
+              aria-label="Model match score"
+            >
+              <circle class="ring-track" cx="64" cy="64" r="52"></circle>
+              <circle
+                id="ringProgress"
+                class="ring-progress"
+                cx="64"
+                cy="64"
+                r="52"
+              ></circle>
+              <text id="scoreText" x="64" y="72" text-anchor="middle">0%</text>
+            </svg>
+            <div>
+              <p class="section-label">Model match score</p>
+              <h2 id="diseaseName"></h2>
+              <p id="specialist" class="specialist"></p>
+            </div>
+          </div>
+
+          <div id="weakNotice" class="report-card weak" hidden>
+            <h3>This is a weak match</h3>
+            <p>Add more symptoms for a better result, or speak to a doctor.</p>
+          </div>
+
+          <div class="report-card">
+            <h3>About</h3>
+            <p id="description"></p>
+          </div>
+
+          <div class="report-card">
+            <h3>Precautions</h3>
+            <ul id="precautions"></ul>
+          </div>
+
+          <div class="report-card">
+            <h3>Closest matches</h3>
+            <div id="matches"></div>
+          </div>
+
+          <p id="disclaimer" class="disclaimer"></p>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <p>
+        This tool is for education only. It is not a substitute for professional
+        medical diagnosis, treatment, or advice.
+      </p>
+      <p>For urgent symptoms, seek emergency care now. In India, call 112.</p>
+    </footer>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>
